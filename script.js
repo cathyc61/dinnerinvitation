@@ -39,25 +39,40 @@ function renderCalendar() {
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
+    // Get today's date and set the time to midnight for accurate comparison
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    // Fill empty days before the 1st of the month
     for (let i = 0; i < firstDay; i++) {
         const emptyDiv = document.createElement('div');
         emptyDiv.classList.add('day', 'empty');
         daysGrid.appendChild(emptyDiv);
     }
 
+    // Generate the days of the month
     for (let i = 1; i <= daysInMonth; i++) {
         const dayDiv = document.createElement('div');
         dayDiv.classList.add('day');
         dayDiv.textContent = i;
         
-        if (selectedDate && 
-            selectedDate.getDate() === i && 
-            selectedDate.getMonth() === month && 
-            selectedDate.getFullYear() === year) {
-            dayDiv.classList.add('selected');
+        const currentDayDate = new Date(year, month, i);
+
+        // Check if the date is in the past
+        if (currentDayDate < today) {
+            dayDiv.classList.add('disabled');
+        } else {
+            // Only allow selection and clicking if it's today or in the future
+            if (selectedDate && 
+                selectedDate.getDate() === i && 
+                selectedDate.getMonth() === month && 
+                selectedDate.getFullYear() === year) {
+                dayDiv.classList.add('selected');
+            }
+
+            dayDiv.addEventListener('click', () => selectDate(i, month, year));
         }
 
-        dayDiv.addEventListener('click', () => selectDate(i, month, year));
         daysGrid.appendChild(dayDiv);
     }
 }
