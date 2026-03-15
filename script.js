@@ -177,7 +177,7 @@ const restaurants = [
         url: "https://inline.app/booking/-MbEgmzE_UrpfT37mUoF:inline-live-2?language=en" 
     },
     {
-        name: "Nabe One",
+        name: "Nabe One (All-You-Can-Eat)",
         desc: "Shop L501, 5/F, The ONE, 100 Nathan Road, TST",
         img: "https://i.imgur.com/cBtZmcX.png",
         url: "https://www.openrice.com/en/hongkong/r-nabe-one-tsim-sha-tsui-japanese-hot-pot-r900863" 
